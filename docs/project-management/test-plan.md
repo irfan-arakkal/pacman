@@ -21,10 +21,10 @@ Automated: `make test` (pytest, 76 tests), `make lint`, `make lint-strict`.
 | 15 | Cheats F1 to F6 | Press each | Effect visible, label in HUD | pass |
 | 16 | Package | `make package`, run `dist/voltmaze/voltmaze config.json` | Game starts | pass (Linux) |
 | 17 | Generator | `make test` (seeded mazes, loops, "42" pattern, bad sizes) | Same seed gives same maze; errors become a message | pass |
-| 18 | itch.io install | Install from itch.io after upload (optional) | Game starts | todo |
+| 18 | itch.io install | TODO after upload | | todo |
 
 ## Bugs found and fixed
 
 | Date | Bug | Fix |
 |---|---|---|
-| 2026-12-20 | Entry script was `main.py` instead of `pac-man.py` | Renamed it and updated the Makefile, spec and README |
+| TODO | | |

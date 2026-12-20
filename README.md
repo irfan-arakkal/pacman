@@ -1,6 +1,6 @@
-# Voltmaze
+*This activity has been created as part of the 42 curriculum by <login1>[, <login2>].*
 
-*A maze-chase arcade game by Irfan Arakkal.*
+# Voltmaze
 
 ## Description
 
@@ -13,7 +13,7 @@ so the robot can knock them out.
 Mazes are not written by hand. They come from the game's own maze
 generator (see [Maze Generation](#maze-generation)). The game has
 10 levels by default, a persistent top-10 highscore table, a pause menu
-and a cheat mode for testing.
+and a cheat mode for reviewers.
 
 ## Instructions
 
@@ -115,7 +115,7 @@ The table lives in a JSON file (`highscore_filename`):
   so a crash in the middle of saving cannot corrupt the table.
 
 **Why this design:** a plain JSON file in the game folder needs no extra
-dependency, is easy to inspect and edit by hand, and travels with
+dependency, is easy to inspect and edit during a review, and travels with
 the packaged build. A JSON file also lets you see a corrupt table and fix
 it.
 
@@ -222,10 +222,11 @@ tells the itch app to launch `voltmaze config.json`. To upload as a free,
 restricted build:
 `butler push dist/voltmaze <user>/voltmaze:linux`.
 
-## Project Notes
+## Project Management
 
-[`docs/project-management/`](docs/project-management/) holds the
-milestones, the log of technical decisions and the manual test plan.
+See [`docs/project-management/`](docs/project-management/) for the
+planning, progress tracking, risk analysis, decisions log and acceptance
+test plan.
 
 ## Resources
 
@@ -240,11 +241,7 @@ milestones, the log of technical decisions and the manual test plan.
 
 ### Use of AI
 
-Claude (an AI assistant from Anthropic) wrote most of this project: the
-game code, the maze generator, the unit tests, the packaging script and
-this documentation. I directed the work, chose the features, and ran,
-tested and reviewed the result.
-
-## License
-
-MIT. See [`LICENSE`](LICENSE).
+TODO: describe precisely how AI was used. For example: "Claude (an AI
+assistant) generated the initial version of the code, tests, packaging
+script and this README; we reviewed, tested and modified X, Y, Z."
+List which parts you rewrote or checked yourselves.
