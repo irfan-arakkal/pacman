@@ -1,4 +1,4 @@
-"""Command-line entry point: ``python3 main.py config.json``."""
+"""Command-line entry point: ``python3 pac-man.py config.json``."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from voltmaze.config import ConfigError, load_config
 
-USAGE = "usage: python3 main.py <config.json>"
+USAGE = "usage: python3 pac-man.py <config.json>"
 
 
 def main(argv: list[str]) -> int:

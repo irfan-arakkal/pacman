@@ -21,7 +21,7 @@ Requirements: Python 3.10 or later, and `make`.
 
 ```sh
 make install          # create .venv and install dependencies
-make run              # python main.py config.json
+make run              # python pac-man.py config.json
 make run CONFIG=other.json
 make debug            # run under pdb
 make lint             # flake8 + mypy (required flags)
@@ -32,7 +32,7 @@ make clean
 ```
 
 The game takes exactly one argument, a `.json` configuration file:
-`python3 main.py config.json`.
+`python3 pac-man.py config.json`.
 
 ### Controls
 
@@ -170,13 +170,13 @@ Nothing else needs to change.
   Each frame's time step is capped at 50 ms so a stalled frame cannot
   make characters pass through each other.
 - **Robustness**: the configuration is repaired rather than rejected.
-  Generator and file errors are turned into messages. `main.py` keeps a
+  Generator and file errors are turned into messages. `pac-man.py` keeps a
   last-resort handler so no traceback is ever shown.
 
 ## General Software Architecture
 
 ```
-main.py              command line, config loading, last-resort error handling
+pac-man.py              command line, config loading, last-resort error handling
 voltmaze/
   config.py          JSON-with-comments loader, validation -> GameConfig
   maze.py            adapter to the maze generator -> Maze (tile grid, BFS)

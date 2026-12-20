@@ -3,7 +3,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 a = Analysis(
-    ["main.py"],
+    ["pac-man.py"],
     pathex=["."],
     hiddenimports=["amazeing_placeholder"],
     datas=[],

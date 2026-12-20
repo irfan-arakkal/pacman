@@ -2,7 +2,7 @@ PYTHON  ?= python3
 VENV    := .venv
 PY      := $(VENV)/bin/python
 PIP     := $(VENV)/bin/pip
-ENTRY   := main.py
+ENTRY   := pac-man.py
 CONFIG  ?= config.json
 
 .PHONY: install run debug clean lint lint-strict test package
