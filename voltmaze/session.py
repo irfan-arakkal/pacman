@@ -41,7 +41,7 @@ class Phase(Enum):
 
 @dataclass
 class Cheats:
-    """Review helpers, toggled from the keyboard during a game."""
+    """Testing helpers, toggled from the keyboard during a game."""
 
     invincible: bool = False
     frozen: bool = False

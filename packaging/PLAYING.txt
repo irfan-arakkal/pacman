@@ -10,7 +10,7 @@ Controls
   Pause          P or Esc
   Menus          arrows + Enter
 
-Cheats (for reviewers)
+Cheats (for testing)
   F1 / 1  invincible        F4 / 4  extra life
   F2 / 2  skip level        F5 / 5  speed boost
   F3 / 3  freeze drones     F6 / 6  scare drones

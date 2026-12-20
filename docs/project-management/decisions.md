@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 2026-12-20 | pygame-ce as the graphics library, using only calls with an MLX equivalent | MLX binding, arcade | Ships wheels for recent Python, has type stubs for mypy, simple loop like MLX |
 | 2026-12-20 | Own theme (robot, drones, energy cells) | | Original look and name |
-| 2026-12-20 | Rules (session.py) independent from pygame | Logic inside screens | Testable without a window; easier changes during the defense |
+| 2026-12-20 | Rules (session.py) independent from pygame | Logic inside screens | Testable without a window; easier to change and reason about |
 | 2026-12-20 | Cell maze -> (2W+1)x(2H+1) tile grid | Movement on cell walls | Simple collisions, standard maze-chase corridors |
 | 2026-12-20 | Drone AI = BFS distance + per-drone random "wander" | Fixed targets, A* | Simple to explain, distinct behaviour per drone, cheap |
 | 2026-12-20 | Time out = lose a life, timer restarts, progress kept | Restart level, game over | Fair, and the timer still matters |

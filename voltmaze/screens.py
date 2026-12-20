@@ -40,7 +40,7 @@ INSTRUCTIONS = [
     "",
     "Move: arrow keys, WASD or ZQSD      Pause: P or Esc",
     "",
-    "Cheats (for review):",
+    "Cheats (for testing):",
     "F1 invincible   F2 skip level   F3 freeze drones",
     "F4 extra life   F5 speed boost   F6 scare drones",
     "(the number keys 1 to 6 work too)",
