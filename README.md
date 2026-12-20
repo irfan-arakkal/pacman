@@ -176,7 +176,7 @@ Nothing else needs to change.
 ## General Software Architecture
 
 ```
-pac-man.py              command line, config loading, last-resort error handling
+pac-man.py           command line, config loading, last-resort error handling
 voltmaze/
   config.py          JSON-with-comments loader, validation -> GameConfig
   maze.py            adapter to the maze generator -> Maze (tile grid, BFS)
