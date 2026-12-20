@@ -1,1 +1,2 @@
 pygame-ce>=2.5
+./vendor/amazeing_placeholder

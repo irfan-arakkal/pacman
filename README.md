@@ -10,8 +10,8 @@ every energy cell before the timer runs out, and avoid four security
 drones. Power cores in the corners overload the drones for a few seconds
 so the robot can knock them out.
 
-Mazes are not written by hand. They come from the game's own maze
-generator (see [Maze Generation](#maze-generation)). The game has
+Mazes are not written by hand. They come from an external A-Maze-ing
+generator package (see [Maze Generation](#maze-generation)). The game has
 10 levels by default, a persistent top-10 highscore table, a pause menu
 and a cheat mode for reviewers.
 
@@ -121,26 +121,19 @@ it.
 
 ## Maze Generation
 
+**Status:** the assigned A-Maze-ing package is not wired in yet. A
+stand-in with the usual A-Maze-ing interface lives in
+`vendor/amazeing_placeholder/` and is installed by `make install`.
+
 The generator describes the maze as cells, each with a bitmask of closed
-walls (1 = north, 2 = east, 4 = south, 8 = west). It lives in
-`voltmaze/generator.py`:
+walls (1 = north, 2 = east, 4 = south, 8 = west). It is called with
+`PERFECT` set to False, which leaves loops in the maze. Those loops are
+what make a chase playable. `voltmaze/maze.py` is the adapter, the only
+code that knows the generator:
 
-- A randomized depth-first search ("recursive backtracker") carves a
-  perfect maze, where exactly one path joins any two cells.
-- When the maze is at least 9 x 7 cells, a "42" pattern of fully closed
-  cells is left in the middle.
-- With `perfect=False`, which the game always uses, up to a quarter as
-  many extra walls as there are cells are knocked down. That leaves
-  loops in the maze, and loops are what make a chase playable: without
-  them a drone could trap the robot in any dead end.
-- The same seed always gives the same maze.
-
-`voltmaze/maze.py` is the adapter, the only code that knows the
-generator:
-
-1. `_generate_cells()` creates the generator with width, height,
-   `perfect=False` and the seed, and returns its grid. Any exception from
-   the generator becomes a `MazeError`. The game shows that
+1. `_generate_cells()` imports the package, creates the generator with
+   width, height, `perfect=False` and the seed, and returns its grid. Any
+   exception from the package becomes a `MazeError`. The game shows that
    error and returns to the menu instead of crashing.
 2. `cells_to_maze()` turns a W x H cell grid into a
    (2W+1) x (2H+1) tile grid. Each cell becomes a floor tile, and each
@@ -151,8 +144,9 @@ generator:
    centre and one power core and one drone in each corner, then spreads
    the energy cells over the remaining corridors.
 
-Level 1 always uses `seed`. Later levels get a random seed. To swap in
-a different generator, adapt `_generate_cells()` to its import, its
+Level 1 always uses `seed`. Later levels get a random seed. **To plug in
+the assigned package**, install it in place of the placeholder (edit
+`requirements.txt`), then adapt `_generate_cells()` to its import, its
 constructor arguments, how it returns the grid, and its wall-bit order.
 Nothing else needs to change.
 
@@ -185,7 +179,6 @@ Nothing else needs to change.
 pac-man.py           command line, config loading, last-resort error handling
 voltmaze/
   config.py          JSON-with-comments loader, validation -> GameConfig
-  generator.py       MazeGenerator: cell maze with wall bitmasks, loops, "42"
   maze.py            adapter to the maze generator -> Maze (tile grid, BFS)
   level.py           LevelLayout: spawn points, corners, pickups
   entities.py        Direction, Mover (tile movement) -> Player, Drone
@@ -196,6 +189,7 @@ voltmaze/
   screens.py         Screen subclasses: menu, highscores, help, game,
                      pause, end screen with name entry
   app.py             App: window, main loop, current screen
+vendor/amazeing_placeholder/   stand-in maze generator (to be replaced)
 tests/               pytest suite for config, highscores, maze, rules
 packaging/           build script, itch.io manifest, in-package help
 voltmaze.spec        PyInstaller specification

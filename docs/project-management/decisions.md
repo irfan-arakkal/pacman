@@ -10,4 +10,3 @@
 | 2026-12-20 | Time out = lose a life, timer restarts, progress kept | Restart level, game over | Fair, and the timer still matters |
 | 2026-12-20 | Highscores in JSON next to the config, written atomically | SQLite, pickle | No dependency, readable, cannot be corrupted half-written |
 | 2026-12-20 | Invalid JSON is fatal, invalid values are repaired | Defaults for everything | You can't guess what a broken file meant; values can be fixed safely |
-| 2026-12-20 | Our own maze generator (`voltmaze/generator.py`) is the official one | Separate A-Maze-ing package from another group | Personal project: no assigned package; one less dependency to install and package |
