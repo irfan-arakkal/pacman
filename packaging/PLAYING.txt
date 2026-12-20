@@ -1,0 +1,21 @@
+VOLTMAZE
+========
+
+Start:   double-click "play" in the itch app, or run from this folder:
+           ./voltmaze config.json        (Linux / macOS)
+           voltmaze.exe config.json      (Windows)
+
+Controls
+  Move           arrow keys, WASD or ZQSD
+  Pause          P or Esc
+  Menus          arrows + Enter
+
+Cheats (for reviewers)
+  F1 / 1  invincible        F4 / 4  extra life
+  F2 / 2  skip level        F5 / 5  speed boost
+  F3 / 3  freeze drones     F6 / 6  scare drones
+
+Configuration
+  Edit config.json next to the game (comment lines start with # or //).
+  Invalid values are replaced by safe defaults and reported in the
+  console. Highscores are stored in highscores.json in this folder.

@@ -1,0 +1,5 @@
+# itch.io app manifest: tells the itch app how to launch the game.
+[[actions]]
+name = "play"
+path = "voltmaze{{EXT}}"
+args = ["config.json"]
