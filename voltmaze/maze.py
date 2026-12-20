@@ -1,16 +1,16 @@
-"""Adapter between the external maze generator and the game.
+"""Adapter between the maze generator and the game.
 
 This is the only module that knows the generator's interface. The
-generator describes a maze as cells with walls between them; the game
+generator (:mod:`voltmaze.generator`) describes a maze as cells with
+walls between them; the game
 works on a grid of square tiles that are either wall or floor. A maze of
 ``W x H`` cells becomes ``(2W + 1) x (2H + 1)`` tiles: each cell is a
 floor tile at odd coordinates, and the tile between two cells is floor
 when the wall between them is open.
 
-To switch to the assigned A-Maze-ing package, change
-:func:`_generate_cells` (import, constructor arguments, how the grid is
-read, and which bit means which wall). Nothing else in the game needs to
-change.
+To use a different generator, change :func:`_generate_cells` (import,
+constructor arguments, how the grid is read, and which bit means which
+wall). Nothing else in the game needs to change.
 """
 
 from __future__ import annotations
@@ -18,13 +18,10 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass
 
+from .generator import EAST, NORTH, SOUTH, WEST, MazeGenerator
+
 Tile = tuple[int, int]
 
-# Wall bits used by the generator's cells.
-NORTH = 1
-EAST = 2
-SOUTH = 4
-WEST = 8
 CLOSED = NORTH | EAST | SOUTH | WEST
 
 DIRECTIONS: tuple[Tile, ...] = ((0, -1), (1, 0), (0, 1), (-1, 0))
@@ -96,7 +93,7 @@ class Maze:
 
 def _generate_cells(width: int, height: int,
                     seed: int | None) -> list[list[int]]:
-    """Call the external generator and return its raw cell grid.
+    """Call the generator and return its raw cell grid.
 
     Args:
         width: Maze width in cells.
@@ -107,17 +104,12 @@ def _generate_cells(width: int, height: int,
         ``height`` rows of ``width`` wall bitmasks.
 
     Raises:
-        MazeError: If the package is missing or the generator fails.
+        MazeError: If the generator fails.
     """
-    try:
-        from amazeing_placeholder import MazeGenerator
-    except ImportError:
-        raise MazeError("the maze generator package is not installed "
-                        "(run 'make install')") from None
     try:
         generator = MazeGenerator(width, height, perfect=False, seed=seed)
         return generator.generate()
-    except Exception as exc:  # third-party code may raise anything
+    except Exception as exc:  # never let a generator bug crash the game
         raise MazeError(f"the maze generator failed: {exc}") from None
 
 
@@ -161,7 +153,7 @@ def cells_to_maze(cells: list[list[int]]) -> Maze:
 
 
 def load_maze(width: int, height: int, seed: int | None) -> Maze:
-    """Generate a maze with the external package.
+    """Generate a maze.
 
     Args:
         width: Maze width in cells.

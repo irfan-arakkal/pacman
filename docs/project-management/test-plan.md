@@ -1,6 +1,6 @@
 # Acceptance test plan
 
-Automated: `make test` (pytest, 55 tests), `make lint`, `make lint-strict`.
+Automated: `make test` (pytest, 76 tests), `make lint`, `make lint-strict`.
 
 | # | Feature | Steps | Expected | Result |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Automated: `make test` (pytest, 55 tests), `make lint`, `make lint-strict`.
 | 14 | Highscores | Enter name `Ada 42!x` | Saved as `Ada 42x`, shown in menu | pass |
 | 15 | Cheats F1 to F6 | Press each | Effect visible, label in HUD | pass |
 | 16 | Package | `make package`, run `dist/voltmaze/voltmaze config.json` | Game starts | pass (Linux) |
-| 17 | Real generator | TODO after integration | | todo |
+| 17 | Generator | `make test` (seeded mazes, loops, "42" pattern, bad sizes) | Same seed gives same maze; errors become a message | pass |
 | 18 | itch.io install | TODO after upload | | todo |
 
 ## Bugs found and fixed

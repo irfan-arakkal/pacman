@@ -5,7 +5,7 @@
 a = Analysis(
     ["pac-man.py"],
     pathex=["."],
-    hiddenimports=["amazeing_placeholder"],
+    hiddenimports=[],
     datas=[],
     excludes=["tkinter"],
 )

@@ -1,15 +1,14 @@
-"""Placeholder for the A-Maze-ing package assigned by another group.
+"""Voltmaze's maze generator.
 
-This stand-in only exists until the real package is available. It mimics
-the usual A-Maze-ing output: a grid of cells where each cell is an
-integer whose bits mark closed walls (1 = north, 2 = east, 4 = south,
-8 = west), with a closed "42" pattern drawn in the middle when the maze
-is large enough. With ``perfect=False`` extra walls are opened so that
-the maze contains loops.
+Builds a grid of cells where each cell is an integer whose bits mark
+closed walls (1 = north, 2 = east, 4 = south, 8 = west). A randomized
+depth-first search carves a perfect maze (one path between any two
+cells); a closed "42" pattern is left in the middle when the maze is
+large enough. With ``perfect=False`` extra walls are opened so that the
+maze contains loops, which a chase game needs.
 
-Voltmaze must not depend on anything here beyond what
-``voltmaze/maze.py`` uses, so swapping in the real package only means
-updating that adapter.
+Only ``voltmaze/maze.py`` uses this module; it turns the cells into the
+tile grid the game plays on.
 """
 
 from __future__ import annotations
