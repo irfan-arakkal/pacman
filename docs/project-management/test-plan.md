@@ -21,7 +21,7 @@ Automated: `make test` (pytest, 59 tests), `make lint`, `make lint-strict`.
 | 15 | Cheats F1 to F6 | Press each | Effect visible, label in HUD | pass |
 | 16 | Package | `make package`, run `dist/voltmaze/voltmaze config.json` | Game starts | pass (Linux) |
 | 17 | Assigned generator | `make install`, start a game, skip levels with F2 | "42" visible in every level; same level 1 each game; no generator output in the terminal | pass |
-| 18 | itch.io install | TODO after upload | | todo |
+| 18 | itch.io install | Install and launch the Restricted build with the itch app | Game starts | todo |
 
 ## Bugs found and fixed
 

@@ -13,6 +13,6 @@ Status values: done, in progress, todo. Dates are YYYY-MM-DD.
 | 7 | Unit tests, flake8, mypy --strict | TODO | 2026-12-20 | done |
 | 8 | PyInstaller packaging + itch.io manifest | TODO | 2026-12-20 | done |
 | 9 | Plug in the assigned A-Maze-ing package | TODO | 2026-12-20 | done |
-| 10 | Upload restricted build to itch.io, test install | TODO | | todo |
+| 10 | Upload restricted build to itch.io, test install | TODO | 2026-12-20 (uploaded) | in progress |
 | 11 | Peer playtest, tune speeds and timers | TODO | | todo |
 | 12 | Final README, AI-usage section, defense rehearsal | TODO | | todo |
