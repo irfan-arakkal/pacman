@@ -1,2 +1,2 @@
 pygame-ce>=2.5
-./vendor/amazeing_placeholder
+./vendor/mazegenerator-2.1.0-py3-none-any.whl

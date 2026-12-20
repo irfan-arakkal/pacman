@@ -118,7 +118,7 @@ class GameSession:
         """
         level = self.config.levels[self.level_index]
         seed = (self.config.seed if self.level_index == 0
-                else self.rng.randrange(2**31))
+                else self.rng.randrange(1, 2**31))
         maze = self.maze_factory(level.width, level.height, seed)
         layout = build_layout(maze, self.config.pacgum, random.Random(seed))
         self.layout = layout

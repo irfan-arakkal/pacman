@@ -7,20 +7,25 @@ works on a grid of square tiles that are either wall or floor. A maze of
 floor tile at odd coordinates, and the tile between two cells is floor
 when the wall between them is open.
 
-To switch to the assigned A-Maze-ing package, change
-:func:`_generate_cells` (import, constructor arguments, how the grid is
-read, and which bit means which wall). Nothing else in the game needs to
-change.
+The generator is the assigned A-Maze-ing package ``mazegenerator``
+(version 2.1.0, ``vendor/mazegenerator-2.1.0-py3-none-any.whl``), used
+as-is. Only :func:`_generate_cells` calls it.
 """
 
 from __future__ import annotations
 
+import contextlib
+import io
+import logging
+import random
 from collections import deque
 from dataclasses import dataclass
 
+logger = logging.getLogger(__name__)
+
 Tile = tuple[int, int]
 
-# Wall bits used by the generator's cells.
+# Wall bits used by the generator's cells (bit 0 = north ... bit 3 = west).
 NORTH = 1
 EAST = 2
 SOUTH = 4
@@ -96,12 +101,24 @@ class Maze:
 
 def _generate_cells(width: int, height: int,
                     seed: int | None) -> list[list[int]]:
-    """Call the external generator and return its raw cell grid.
+    """Call the assigned generator and return its raw cell grid.
+
+    The package is adapted to, never changed:
+
+    * it takes ``size=(width, height)`` and builds the maze in its
+      constructor; the grid is read from its ``maze`` property;
+    * ``PERFECT`` is always False, so the maze has loops;
+    * its seed 0 means "random", so a missing seed is passed as 0;
+    * it reseeds Python's global ``random`` module, so the global state
+      is saved before the call and restored after it;
+    * it reports problems with ``print``, so its output is captured and
+      logged as warnings instead of going to the terminal.
 
     Args:
         width: Maze width in cells.
         height: Maze height in cells.
-        seed: Seed for a reproducible maze, or None for a random one.
+        seed: Seed (1 or more) for a reproducible maze, or None for a
+            random one.
 
     Returns:
         ``height`` rows of ``width`` wall bitmasks.
@@ -110,15 +127,30 @@ def _generate_cells(width: int, height: int,
         MazeError: If the package is missing or the generator fails.
     """
     try:
-        from amazeing_placeholder import MazeGenerator
+        from mazegenerator import MazeGenerator
     except ImportError:
-        raise MazeError("the maze generator package is not installed "
-                        "(run 'make install')") from None
+        raise MazeError("the maze generator package 'mazegenerator' is "
+                        "not installed (run 'make install')") from None
+    state = random.getstate()
+    output = io.StringIO()
     try:
-        generator = MazeGenerator(width, height, perfect=False, seed=seed)
-        return generator.generate()
+        with contextlib.redirect_stdout(output):
+            generator = MazeGenerator(size=(width, height), perfect=False,
+                                      seed=seed if seed is not None else 0)
+        cells: list[list[int]] = generator.maze
     except Exception as exc:  # third-party code may raise anything
         raise MazeError(f"the maze generator failed: {exc}") from None
+    finally:
+        random.setstate(state)
+        for line in output.getvalue().splitlines():
+            if line.strip():
+                logger.warning("Maze generator: %s", line.strip())
+    if (not isinstance(cells, list) or len(cells) != height
+            or any(not isinstance(row, list) or len(row) != width
+                   for row in cells)):
+        raise MazeError(f"the maze generator could not build a "
+                        f"{width}x{height} maze")
+    return cells
 
 
 def cells_to_maze(cells: list[list[int]]) -> Maze:

@@ -24,8 +24,8 @@ MIN_CELLS = 5
 MAX_CELLS = 30
 
 DEFAULT_LEVEL_SIZES: tuple[tuple[int, int], ...] = (
-    (9, 7), (10, 8), (11, 8), (12, 9), (13, 9),
-    (14, 10), (15, 10), (16, 11), (17, 12), (18, 13),
+    (14, 10), (15, 10), (16, 11), (17, 11), (18, 12),
+    (19, 12), (20, 13), (21, 14), (22, 15), (23, 16),
 )
 
 # key: (default, minimum, maximum)
@@ -35,7 +35,7 @@ INT_KEYS: dict[str, tuple[int, int, int]] = {
     "points_per_pacgum": (10, 0, 1_000_000),
     "points_per_super_pacgum": (50, 0, 1_000_000),
     "points_per_ghost": (200, 0, 1_000_000),
-    "seed": (42, 0, 2**31 - 1),
+    "seed": (42, 1, 2**31 - 1),
     "level_max_time": (90, 10, 3600),
 }
 

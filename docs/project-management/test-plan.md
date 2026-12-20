@@ -1,6 +1,6 @@
 # Acceptance test plan
 
-Automated: `make test` (pytest, 55 tests), `make lint`, `make lint-strict`.
+Automated: `make test` (pytest, 59 tests), `make lint`, `make lint-strict`.
 
 | # | Feature | Steps | Expected | Result |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Automated: `make test` (pytest, 55 tests), `make lint`, `make lint-strict`.
 | 14 | Highscores | Enter name `Ada 42!x` | Saved as `Ada 42x`, shown in menu | pass |
 | 15 | Cheats F1 to F6 | Press each | Effect visible, label in HUD | pass |
 | 16 | Package | `make package`, run `dist/voltmaze/voltmaze config.json` | Game starts | pass (Linux) |
-| 17 | Real generator | TODO after integration | | todo |
+| 17 | Assigned generator | `make install`, start a game, skip levels with F2 | "42" visible in every level; same level 1 each game; no generator output in the terminal | pass |
 | 18 | itch.io install | TODO after upload | | todo |
 
 ## Bugs found and fixed
@@ -28,4 +28,7 @@ Automated: `make test` (pytest, 55 tests), `make lint`, `make lint-strict`.
 | Date | Bug | Fix |
 |---|---|---|
 | 2026-12-20 | Entry script was `main.py`; the subject requires `pac-man.py` | Renamed it and updated the Makefile, spec and README |
+| 2026-12-20 | The assigned package reseeds the global `random` module and prints to stdout | Adapter saves/restores the random state and logs the output |
+| 2026-12-20 | The assigned package treats seed 0 as random | Seeds start at 1 (config and random levels) |
+| 2026-12-20 | First levels (9x7) too small for the "42" pattern | Default levels start at 14x10 |
 | TODO | | |

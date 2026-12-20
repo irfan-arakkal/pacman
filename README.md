@@ -84,13 +84,13 @@ not a `.json` file, cannot be read, or is not valid JSON.
 | `points_per_pacgum` | 10 | 0 or more | Points for a cell |
 | `points_per_super_pacgum` | 50 | 0 or more | Points for a power core |
 | `points_per_ghost` | 200 | 0 or more | Points for an edible drone |
-| `seed` | 42 | 0 to 2^31-1 | Seed of level 1 (later levels are random) |
+| `seed` | 42 | 1 to 2^31-1 | Seed of level 1 (later levels are random) |
 | `level_max_time` | 90 | 10 to 3600 | Default time limit per level, in seconds |
 | `frightened_time` | 7 | 1 to 60 | Seconds the drones stay edible |
 | `ghost_respawn_time` | 5 | 1 to 60 | Seconds before a knocked-out drone comes back |
 | `player_speed` | 6 | 1 to 20 | Robot speed, in tiles per second |
 | `ghost_speed` | 4.5 | 1 to 20 | Drone speed on level 1 (+4% per level) |
-| `levels` (or `level`) | 10 levels, 9x7 to 18x13 | list | Each entry: `width`, `height` (cells, 5 to 30), optional `level_max_time` |
+| `levels` (or `level`) | 10 levels, 14x10 to 23x16 | list | Each entry: `width`, `height` (cells, 5 to 30), optional `level_max_time` |
 
 Invalid level entries are skipped. If fewer than 10 valid levels remain,
 the list is filled up with the default levels, because the game needs at
@@ -121,20 +121,33 @@ it.
 
 ## Maze Generation
 
-**Status:** the assigned A-Maze-ing package is not wired in yet. A
-stand-in with the usual A-Maze-ing interface lives in
-`vendor/amazeing_placeholder/` and is installed by `make install`.
+Mazes come from the assigned A-Maze-ing package, `mazegenerator`
+version 2.1.0. Its wheel is kept unmodified in
+`vendor/mazegenerator-2.1.0-py3-none-any.whl` and `make install`
+installs it from `requirements.txt`. To reinstall it on its own:
+`.venv/bin/pip install --force-reinstall vendor/mazegenerator-2.1.0-py3-none-any.whl`.
 
-The generator describes the maze as cells, each with a bitmask of closed
-walls (1 = north, 2 = east, 4 = south, 8 = west). It is called with
-`PERFECT` set to False, which leaves loops in the maze. Those loops are
-what make a chase playable. `voltmaze/maze.py` is the adapter, the only
-code that knows the generator:
+The package describes the maze as cells, each with a bitmask of closed
+walls (1 = north, 2 = east, 4 = south, 8 = west). Cells of its "42"
+pattern have all four walls closed (value 15); the pattern is only drawn
+when the maze is at least 14 x 10 cells, so every default level is at
+least that big. It is called with `PERFECT` set to False: the package
+then removes every dead end, which leaves loops in the maze. Those loops
+are what make a chase playable.
 
-1. `_generate_cells()` imports the package, creates the generator with
-   width, height, `perfect=False` and the seed, and returns its grid. Any
-   exception from the package becomes a `MazeError`. The game shows that
-   error and returns to the menu instead of crashing.
+`voltmaze/maze.py` is the adapter, the only code that knows the package.
+The game adapts to the package, never the opposite:
+
+1. `_generate_cells()` creates
+   `MazeGenerator(size=(width, height), perfect=False, seed=seed)` and
+   reads the grid from its `maze` property. Around that call it:
+   - saves and restores the global `random` state, because the package
+     reseeds Python's global `random` module;
+   - captures what the package prints (such as "maze is too small to add
+     '42'") and logs it as a warning instead;
+   - checks that the grid has the requested size;
+   - turns any exception into a `MazeError`. The game shows that error
+     and returns to the menu instead of crashing.
 2. `cells_to_maze()` turns a W x H cell grid into a
    (2W+1) x (2H+1) tile grid. Each cell becomes a floor tile, and each
    open wall becomes a floor tile between two cells. Fully closed cells,
@@ -144,11 +157,9 @@ code that knows the generator:
    centre and one power core and one drone in each corner, then spreads
    the energy cells over the remaining corridors.
 
-Level 1 always uses `seed`. Later levels get a random seed. **To plug in
-the assigned package**, install it in place of the placeholder (edit
-`requirements.txt`), then adapt `_generate_cells()` to its import, its
-constructor arguments, how it returns the grid, and its wall-bit order.
-Nothing else needs to change.
+Level 1 always uses `seed`. Later levels get a random seed of 1 or
+more. Seeds start at 1 because the package treats seed 0 as "pick a
+random maze", which would make level 1 different every game.
 
 ## Implementation
 
@@ -189,7 +200,7 @@ voltmaze/
   screens.py         Screen subclasses: menu, highscores, help, game,
                      pause, end screen with name entry
   app.py             App: window, main loop, current screen
-vendor/amazeing_placeholder/   stand-in maze generator (to be replaced)
+vendor/              assigned A-Maze-ing wheel (mazegenerator 2.1.0), unmodified
 tests/               pytest suite for config, highscores, maze, rules
 packaging/           build script, itch.io manifest, in-package help
 voltmaze.spec        PyInstaller specification

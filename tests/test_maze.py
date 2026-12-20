@@ -54,3 +54,31 @@ def test_layout_is_fully_reachable(seed: int) -> None:
 def test_cell_limit() -> None:
     layout = build_layout(load_maze(12, 9, 1), 15, random.Random(1))
     assert len(layout.cells) == 15
+
+
+def test_42_pattern_stays_solid() -> None:
+    maze = load_maze(14, 10, 42)
+    solid = sum(1 for y in range(1, maze.height, 2)
+                for x in range(1, maze.width, 2) if maze.is_wall((x, y)))
+    assert solid == 18  # the generator's "42" is 18 closed cells
+
+
+def test_global_random_state_is_restored() -> None:
+    random.seed(7)
+    expected = random.random()
+    random.seed(7)
+    load_maze(14, 10, 3)
+    assert random.random() == expected
+
+
+def test_generator_output_is_logged_not_printed(
+        capsys: pytest.CaptureFixture[str],
+        caplog: pytest.LogCaptureFixture) -> None:
+    load_maze(9, 7, 1)  # too small for "42": the package prints a warning
+    assert capsys.readouterr().out == ""
+    assert "too small" in caplog.text
+
+
+def test_random_seed_gives_different_mazes() -> None:
+    mazes = {load_maze(14, 10, None) for _ in range(5)}
+    assert len(mazes) > 1
