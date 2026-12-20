@@ -27,4 +27,5 @@ Automated: `make test` (pytest, 55 tests), `make lint`, `make lint-strict`.
 
 | Date | Bug | Fix |
 |---|---|---|
+| 2026-12-20 | Entry script was `main.py`; the subject requires `pac-man.py` | Renamed it and updated the Makefile, spec and README |
 | TODO | | |
